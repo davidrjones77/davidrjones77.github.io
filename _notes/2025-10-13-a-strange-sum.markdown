@@ -1,4 +1,5 @@
 ---
+permalink: /notes/a-strange-sum/
 layout: post
 title:  "A Strange Sum"
 date:   2025-10-13 20:09:15 -0400

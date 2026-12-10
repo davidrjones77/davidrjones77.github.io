@@ -1,0 +1,17 @@
+---
+layout: default
+permalink: /notes/
+sitemap: false
+---
+<div class="home">
+  <h1 class="page-heading">Notes</h1>
+  <ul class="post-list">
+    {%- assign notes = site.notes | sort: "date" | reverse -%}
+    {%- for note in notes -%}
+    <li>
+      <span class="post-meta">{{ note.date | date: "%b %-d, %Y" }}</span>
+      <h3><a class="post-link" href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h3>
+    </li>
+    {%- endfor -%}
+  </ul>
+</div>

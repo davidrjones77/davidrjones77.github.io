@@ -27,6 +27,16 @@ url: https://davidrjones77.github.io # the base hostname & protocol for your sit
 twitter_username: 
 github_username:  davidrjones77
 
+# Only these pages appear in the navigation bar.
+header_pages:
+  - about.markdown
+
+# Early posts, kept public at /notes/ but not listed on the home page, in the
+# navigation bar or in the feed.
+collections:
+  notes:
+    output: true
+
 # Build settings
 theme: minima
 plugins:
