@@ -1,7 +1,7 @@
 ---
 permalink: /notes/addition-and-sigma-part-1/
 layout: post
-title:  "Addition and the Sum of Divisors, Part I: A First Question"
+title:  "Addition and the Sum of Divisors, Part I: The Question"
 date:   2026-12-12 12:55:00 -0500
 categories: logic number_theory
 katex: True
@@ -121,12 +121,12 @@ If we may also say "for every" and "not", this question was answered long ago.
 Putnam showed in 1957 that, in that richer language, multiplication can be defined from addition and the set of squares [Put57].
 Since an odd number $x$ is a square exactly when $\sigma(x)$ is odd (Lemma 3.2, coming in Part II), multiplication can then be defined from $+$ and $\sigma$ too; both appear in Ivan Korec's list of structures that can define $+$ and $\times$ [Kor01, items 3.8 and 3.9 of Section 2].
 But those definitions need "for every", and an equation can't say "for every": a solution can point at numbers that exist, but it can't promise that some number doesn't.
-So ***<font color="purple">Second Question</font>*** is a genuinely new question.
+So the ***<font color="purple">Second Question</font>*** is genuinely new.
 
 <br>
 ## One Equation or Many?
 There is one more wrinkle.
-Our opening question is about a single equation, while ***<font color="purple">Second Question</font>*** produces *systems* of equations.
+Our opening question is about a single equation, while the ***<font color="purple">Second Question</font>*** produces *systems* of equations.
 Hilbert also asked about single equations, and for polynomials the difference doesn't matter: $P_1=\dots=P_k=0$ is equivalent to $P_1^2+\dots+P_k^2=0$, because a sum of squares of integers vanishes only when every term does.
 So any system of polynomial equations squeezes into one equation.
 But the trick squares things, and squaring is multiplication, which is exactly what we don't have.
