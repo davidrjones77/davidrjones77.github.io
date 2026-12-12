@@ -6,13 +6,12 @@ date:   2026-12-12 12:55:00 -0500
 categories: logic number_theory
 katex: True
 ---
-There's a question we'd like to pose, but it involves a function that needs a proper introduction first.
-
+Our story starts with a simple function.
 For a whole number $n\geq1$, let $\sigma(n)$ be the sum of the positive divisors of $n$.
-The divisors of $12$ are $1,2,3,4,6$ and $12$, so $\sigma(12)=28$; the divisors of $7$ are just $1$ and $7$, so $\sigma(7)=8$.
+For example, the divisors of $12$ are $1,2,3,4,6$ and $12$, so $\sigma(12)=28$, while $7$ has just the divisors $1$ and $7$, so $\sigma(7)=8$.
 It's convenient to set $\sigma(0)=0$ as well, so that $\sigma$ is defined on every whole number.
 
-Now the question.
+Now for a question.
 Suppose we may write equations using unknowns, whole-number constants, addition and $\sigma$, and nothing else, such as
 
 $$\sigma(x)=x+1 \qquad\text{or}\qquad \sigma(\sigma(x)+y)=x+y+7,$$
