@@ -1,184 +1,149 @@
 ---
 permalink: /notes/addition-and-sigma-part-1/
 layout: post
-title:  "Addition and the Sum of Divisors, Part I: The Question"
+title:  "Addition and the Sum of Divisors, Part I: What σ Can See"
 date:   2026-12-12 12:55:00 -0500
 categories: logic number_theory
 katex: True
 ---
-Here's an interesting one, but before I can ask it, I need to introduce a function.
+I'd like to put a question to you, but it involves a function that needs a proper introduction first.
 
-For a whole number $n\geq1$, let $\sigma(n)$ be the sum of the positive divisors of $n$. So $\sigma(6)=1+2+3+6=12$, and $\sigma(7)=1+7=8$.
+For a whole number $n\geq1$, let $\sigma(n)$ be the sum of the positive divisors of $n$.
+The divisors of $12$ are $1,2,3,4,6$ and $12$, so $\sigma(12)=28$; the divisors of $7$ are just $1$ and $7$, so $\sigma(7)=8$.
+It's convenient to set $\sigma(0)=0$ as well, so that $\sigma$ is defined on every whole number.
 
 Now the question.
-Take the whole numbers, and allow yourself just two tools: addition and $\sigma$.
-With these you can write equations like
+Suppose you may write equations using whole-number unknowns, whole-number constants, addition and $\sigma$, such as
 
 $$\sigma(x)=x+1 \qquad\text{or}\qquad \sigma(\sigma(x)+y)=x+y+7,$$
 
-with $\sigma$ nested as deeply as you like.
-Some of these equations have solutions in the whole numbers, and some don't.
+nesting $\sigma$ as deeply as you like.
+Is there an algorithm that takes any such equation and decides whether it has a solution in the whole numbers?
 
-Could you write a computer program that always tells you which?
-Or could you prove that nobody ever can?
-
-Where does a question like this come from?
-We start with a more basic one.
+Either answer would be worth knowing.
+A "yes" would mean an algorithm waiting to be found.
+A "no" would mean a proof that no algorithm can ever exist, which is a strange thing to be able to prove.
 
 <br>
-## Motivation
-> ***<font color="purple">First Question</font>***: *<font color="black">If I give you an equation, can you always tell whether it has a solution?</font>*
+## A Closer Look at $\sigma(x)=x+1$
+Before deciding anything about these equations, it seems wise to get to know them.
+Let's take the first one, $\sigma(x)=x+1$, and simply try some values.
 
-Throughout, we work with the whole numbers $\N=\{0,1,2,3,\dots\}$.
+<center>$$\begin{array}{c|cccccccccccc}
+x & 1&2&3&4&5&6&7&8&9&10&11&12 \\ \hline
+\sigma(x) & 1&\color{red}3&\color{red}4&7&\color{red}6&12&\color{red}8&15&13&18&\color{red}12&28 \\
+x+1 & 2&\color{red}3&\color{red}4&5&\color{red}6&7&\color{red}8&9&10&11&\color{red}12&13
+\end{array}$$</center>
 
-The obvious approach is to search through all values of the unknowns.
-If a solution exists, the search finds it; if none exists, the search runs forever and never answers "no".
+The two rows agree at $x=2,3,5,7,11$: exactly the primes.
+That part is no accident, since a prime $p$ has only the divisors $1$ and $p$, so $\sigma(p)=1+p$.
+The real question is whether *only* the primes work.
 
-For polynomial equations, built from unknowns and integers using addition, subtraction and multiplication, this is the tenth problem on David Hilbert's famous list of 1900 [Hil00].
-Hilbert asked for a method (in today's terms, an algorithm) that takes any polynomial equation, always halts, and correctly answers "yes, there is a solution" or "no, there is none".
+> ***<font color="purple">Lemma 3.1</font>***
+> <font color="black">For $n\in\N$, $\sigma(n)=n+1$ if and only if $n$ is prime.</font>
+>
+> ***<font color="purple">Proof</font>***
+> <font color="blue"><i>$n=0$ and $n=1$:</i></font> <font color="black">$\sigma(0)=0\neq1$ and $\sigma(1)=1\neq2$, and neither $0$ nor $1$ is prime, so both sides of the claim are false.</font><br><br>
+> <font color="blue"><i>$n\geq2$:</i></font> <font color="black">now $1$ and $n$ are two different divisors of $n$, so $\sigma(n)-(n+1)$ is the sum of the divisors of $n$ other than $1$ and $n$. A sum of positive numbers is $0$ exactly when it has no terms. So $\sigma(n)=n+1$ exactly when $n$ has no divisors besides $1$ and $n$, which is what it means for $n$ to be prime.</font>
 
-It took seventy years to settle, and the answer is **no**.
-Martin Davis, Hilary Putnam and Julia Robinson proved in 1961 that no such algorithm exists for the larger class of *exponential* equations, in which unknowns may also appear as exponents [DPR61].
-In 1970 Yuri Matiyasevich finished the job by showing that exponentiation can itself be expressed by polynomial equations [Mat70].
-Davis gave a complete exposition in 1973 [Davis73].
-The result is called the DPRM theorem, after the four of them, and its exact statement is ***<font color="purple">Theorem 2.1 (DPRM)</font>*** in the **Appendix**.
-It is the one big theorem we will borrow without proof, because its proof would fill a book.
-(It has been checked by computer, too; Part VI gives the details and the credits.)
-
-Hang on, though: how can anyone prove that *no* algorithm exists?
-That is a claim about every program anyone could ever write.
-**Lemma A1.2** in the Appendix shows how it is done, with the classic example that goes back to Alan Turing [Tur36].
-
-<br>
-## Addition Alone
-So multiplication makes equations undecidable.
-But is it the multiplication that does the damage?
-
-Take multiplication away and the answer flips: Mojżesz Presburger showed in 1929 that the full first-order theory of the whole numbers with addition alone is decidable [Pres29].
-
-* Addition alone: decidable [Pres29].
-* Addition and multiplication: undecidable [DPR61, Mat70].
-
-Somewhere between the two, decidability is lost.
-Much work since has explored that zone, expanding Presburger arithmetic by some weak form of multiplication and asking which expansions stay decidable; see Alexis Bès's survey [Bes02].
-
-And $\sigma$ lives right in that zone.
-Multiplication hides inside it, since divisors are defined by products.
-Yet an equation in $+$ and $\sigma$ can never multiply two unknowns together: there is no way to write $x\cdot y$.
-That is what makes our opening question interesting: which side of the line does $\sigma$ fall on?
+So an equation built from nothing but addition and $\sigma$ can say "$x$ is prime".
+That is more than one might expect from a single line.
 
 <br>
-## Equations in $+$ and $\sigma$
-First, let's be precise about the equations.
-The sum of divisors is
+## What Else Can $\sigma$ See?
+If $\sigma$ can spot primes, what else can it spot?
+A cheap thing to look at is whether $\sigma(n)$ is odd or even.
+Here are the odd numbers up to $25$:
 
-$$\sigma(n)=\sum_{d\mid n}d \qquad (n\geq1),$$
+<center>$$\begin{array}{c|ccccccccccccc}
+n & \color{red}1&3&5&7&\color{red}9&11&13&15&17&19&21&23&\color{red}{25} \\ \hline
+\sigma(n) & \color{red}1&4&6&8&\color{red}{13}&12&14&24&18&20&32&24&\color{red}{31}
+\end{array}$$</center>
 
-the sum running over the positive divisors $d$ of $n$, and we set $\sigma(0)=0$ so that $\sigma$ is defined on all of $\N$.
-For example $\sigma(1)=1$, $\sigma(7)=8$ and $\sigma(9)=1+3+9=13$.
+The sum is odd at $n=1,9,25$, the odd squares; continue the table and the next ones are $49$ and $81$.
+Why would the parity of a sum of divisors care about squares?
+Two small observations explain it: every divisor of an odd number is odd, and divisors come in pairs, $d$ with $n/d$.
 
-A **$(+,\sigma)$-term** is anything built from unknowns $x,y,z,\dots$ and constants $0,1,2,\dots$ using addition and $\sigma$, nested as deeply as we like:
+> ***<font color="purple">Lemma 3.2</font>***
+> <font color="black">For odd $n$, $\sigma(n)$ is odd if and only if $n$ is a square. Hence the set of odd squares is defined by</font>
+> <font color="black">$$\mathrm{OddSq}(n)\ :\Longleftrightarrow\ \exists j\,\exists k\ \bigl[\,n=2j+1\ \wedge\ \sigma(n)=2k+1\,\bigr].$$</font>
+>
+> ***<font color="purple">Proof</font>***
+> <font color="black">Let $n$ be odd, and write $\tau(n)$ for the number of divisors of $n$.</font><br><br>
+> <font color="blue"><i>Only the count matters:</i></font> <font color="black">every divisor $d$ of $n$ is odd, since if $d$ were even then $n=d\cdot(n/d)$ would be even. A sum of odd numbers is odd exactly when it has an odd number of terms, because each odd number is an even number plus $1$. So $\sigma(n)$ is odd exactly when $\tau(n)$ is odd.</font><br><br>
+> <font color="blue"><i>Pairing:</i></font> <font color="black">if $d$ is a divisor of $n$, so is $n/d$, and the partner of $n/d$ is $d$ again. A divisor is its own partner exactly when $d=n/d$, that is, $d^2=n$. If $n$ is not a square, no divisor is its own partner, so the divisors split into pairs and $\tau(n)$ is even. If $n=m^2$, then $m$ is the only divisor that is its own partner (the only positive solution of $d^2=m^2$ is $d=m$), and the remaining divisors split into pairs, so $\tau(n)$ is odd.</font><br><br>
+> <font color="blue"><i>The definition:</i></font> <font color="black">$n$ is odd exactly when $n=2j+1$ for some $j\in\N$, and $\sigma(n)$ is odd exactly when $\sigma(n)=2k+1$ for some $k\in\N$. By the two steps above, both hold exactly when $n$ is an odd square.</font>
 
-$$x, \qquad 7, \qquad x+y+3, \qquad \sigma(x+1), \qquad \sigma(\sigma(x))+2x.$$
-
-Multiplication by a constant is allowed, as repeated addition ($2x$ is $x+x$).
-A **$(+,\sigma)$-equation** is an equation $s=t$ between two such terms, and a **system** is a finite list of equations that must all hold at once.
-A **solution** in $\N$ gives each unknown a whole number so that every equation holds.
+For instance, the divisors of $45$ pair off as $1\cdot45$, $3\cdot15$ and $5\cdot9$, and $\sigma(45)=78$ is even; the divisors of $49$ are $1\cdot49$ and $7$ on its own, and $\sigma(49)=57$ is odd.
 
 <br>
-## What Can Equations Say?
-Before we can tell whether equations can be decided, we need to know what they can *say*.
+## Saying Things with Equations
+The unknowns $j$ and $k$ in Lemma 3.2 deserve a second look.
+They are helpers, or *witnesses*: "$n$ is an odd square" is true exactly when values of $j$ and $k$ exist that make both equations hold.
+Order works the same way, since $u\leq v$ exactly when $u+k=v$ for some $k$ (take $k=v-u$), and $u<v$ exactly when $u+k+1=v$ for some $k$.
 
-Look at $\sigma(7)=7+1$.
-A prime $p$ has only the divisors $1$ and $p$, so $\sigma(p)=p+1$.
-In Part II we prove the converse (Lemma 3.1): $\sigma(x)=x+1$ happens *only* when $x$ is prime.
-So the single equation $\sigma(x)=x+1$ picks out exactly the primes.
-
-Other statements need a helper unknown.
-The number $x$ is even exactly when $x=y+y$ for some $y$, and $u\leq v$ exactly when $u+k=v$ for some $k$ (take $k=v-u$); likewise $u<v$ exactly when $u+k+1=v$ for some $k$.
-So we may use $\leq$ and $<$ freely in our systems, at the cost of one helper unknown each.
-The helpers are *witnesses*: the statement holds exactly when witnesses exist.
-That is the idea behind the key definition of the article [Jon26, Section 2].
+The paper [Jon26, Section 2] gives this idea a name.
 
 > ***<font color="purple">Definition (existentially definable)</font>***
 > <font color="black">A relation $R\subseteq\N^k$ is *existentially definable* in $\langle\N;+,\sigma,0,1\rangle$ if there is a system of $(+,\sigma)$-equations in unknowns $x_1,\dots,x_k,y_1,\dots,y_m$ such that a tuple $(x_1,\dots,x_k)$ lies in $R$ exactly when there are values of $y_1,\dots,y_m$ that make every equation of the system true.</font>
 
-"Existential" refers to the "there exist $y_1,\dots,y_m$".
-The notation $\langle\N;+,\sigma,0,1\rangle$ lists what we may use: the whole numbers, addition, $\sigma$ and constants.
-In this language our opening question, for systems, asks whether the **existential theory** of $\langle\N;+,\sigma,0,1\rangle$ is decidable: is there a program that decides, for every system of $(+,\sigma)$-equations, whether it has a solution?
+Here a $(+,\sigma)$-equation is an equation like the ones in our opening question, a system is a finite list of them that must hold together, and $\langle\N;+,\sigma,0,1\rangle$ is shorthand for what we're allowed to use.
 
-So equations in $+$ and $\sigma$ can say "is prime", "is even" and "is at most".
-Here is the natural next thing to ask.
-
-> ***<font color="purple">Second Question</font>***: *<font color="black">Can equations in $+$ and $\sigma$ say "$z=x\cdot y$"?</font>*
-
-If they can, our opening question is settled.
-Every polynomial equation could then be rewritten as a system of $(+,\sigma)$-equations with the same solutions, and a program deciding those systems would decide polynomial equations too, which DPRM says is impossible.
-This is the remark after Theorem 2.1 in the article, and **Lemmas A1.1 and A1.3** in the Appendix work it out step by step.
-
-One detail matters here: our equations only ever say "there exist".
-If we may also say "for every" and "not", this question was answered long ago.
-Putnam showed in 1957 that, in that richer language, multiplication can be defined from addition and the set of squares [Put57].
-Since an odd number $x$ is a square exactly when $\sigma(x)$ is odd (Lemma 3.2, coming in Part II), multiplication can then be defined from $+$ and $\sigma$ too; both appear in Ivan Korec's list of structures that can define $+$ and $\times$ [Kor01, items 3.8 and 3.9 of Section 2].
-But those definitions need "for every", and an equation can't say "for every": a solution can point at numbers that exist, but it can't promise that some number doesn't.
-So the ***<font color="purple">Second Question</font>*** is genuinely new.
+So far we can say "is prime", "is an odd square" and "is at most".
+What we can't obviously say is anything about *products*.
+Multiplying by a constant is fine, as repeated addition ($3x$ is $x+x+x$), but there's no way to write $x\cdot y$ for two unknowns.
 
 <br>
-## One Equation or Many?
-There is one more wrinkle.
-Our opening question is about a single equation, while the ***<font color="purple">Second Question</font>*** produces *systems* of equations.
-Hilbert also asked about single equations, and for polynomials the difference doesn't matter: $P_1=\dots=P_k=0$ is equivalent to $P_1^2+\dots+P_k^2=0$, because a sum of squares of integers vanishes only when every term does.
-So any system of polynomial equations squeezes into one equation.
-But the trick squares things, and squaring is multiplication, which is exactly what we don't have.
+## Why Products Matter
+That gap turns out to be the whole question.
 
-> ***<font color="purple">Third Question</font>***: *<font color="black">Can a system of $(+,\sigma)$-equations be squeezed into a single $(+,\sigma)$-equation?</font>*
+Allow multiplication, and our opening question becomes one of the most famous in mathematics.
+In 1900 David Hilbert asked for a method to decide whether a polynomial equation has a solution in integers; it was the tenth problem on his list [Hil00].
+The answer is that no algorithm can do it.
+Martin Davis, Hilary Putnam and Julia Robinson proved this in 1961 for the larger class of exponential equations, where unknowns may appear as exponents [DPR61], and Yuri Matiyasevich completed the proof in 1970 by showing that exponentiation can be expressed by polynomial equations [Mat70]; Davis gave a complete exposition in 1973 [Davis73].
+The precise statement, the DPRM theorem, is ***<font color="purple">Theorem 2.1</font>*** in the **Appendix**.
+It's the one result in this series that we use without proof.
 
-<br>
-## The Answer
-The answer to the second and third questions is yes.
-Here are the three main results of the article [Jon26], exactly as stated there.
+(How can anyone prove that *no* algorithm exists? The classic example, which goes back to Alan Turing [Tur36], is worked out as **Lemma A1.2** in the Appendix.)
 
-> ***<font color="purple">Theorem A</font>***
-> <font color="black">Multiplication is existentially definable in $\langle\N;+,\sigma,0,1\rangle$. Consequently the existential theory of this structure is undecidable: there is no algorithm which decides, for every finite system of $(+,\sigma)$-equations, whether it has a solution in $\N$. The same holds for solutions in the positive integers, and no algorithm decides whether such a system has only finitely many solutions.</font>
+Now suppose a system of $(+,\sigma)$-equations could say "$z=x\cdot y$".
+Then every polynomial equation could be translated into a system of $(+,\sigma)$-equations with the same solutions, so an algorithm for $(+,\sigma)$-systems would decide polynomial equations too, which DPRM rules out.
+The **Appendix** carries out the translation (Lemmas A1.1 and A1.3).
 
-The last clause, about *finitely many* solutions, takes one extra line, given in Part IV (compare Davis [Dav72] for polynomial equations).
+Our opening question was about a single equation, and this argument gives systems; squeezing a system into one equation is a separate trick, which comes later in the series.
+For now, the question has become concrete.
 
-> ***<font color="purple">Theorem B</font>***
-> <font color="black">Every finite system of $(+,\sigma)$-equations can be transformed effectively into a single $(+,\sigma)$-equation, with one additional variable for each equation of the system, such that an assignment satisfies the system if and only if it extends to a solution of the single equation. Consequently there is no algorithm which decides whether a single $(+,\sigma)$-equation has a solution in $\N$, or in the positive integers. This remains true for equations in which $\sigma$ is nested at most twice.</font>
-
-"Effectively" means a program can carry out the squeezing.
-"Nested at most twice" means a term like $\sigma(\sigma(x)+x)$ may appear, but $\sigma(\sigma(\sigma(x)))$ is never needed.
-
-So, back to the opening question: nobody can write that program, and we can prove it. No algorithm decides every equation in $+$ and $\sigma$.
-Adding $\sigma$ to addition is already enough to lose decidability.
-
-And our curiosity is rewarded with a bonus.
-The proof of Theorem A uses $\sigma$ for exactly two jobs: detecting primes ($\sigma(n)=n+1$) and detecting odd squares (for odd $n$, $\sigma(n)$ is odd exactly when $n$ is a square).
-Everything else uses addition alone.
-So the same proof works anywhere primes and odd squares can be detected.
-
-> ***<font color="purple">Theorem C</font>***
-> <font color="black">The existential theories of the structures $\langle\N;+,\mathrm{P},\mathrm{Sq},0,1\rangle$, $\langle\N;+,\tau,0,1\rangle$ and $\langle\Z;+,\mathrm{P},\mathrm{Sq},0,1\rangle$ are undecidable, and multiplication is existentially definable in the first two. More generally, in any expansion of $\langle\N;+,0,1\rangle$ by finitely many unary or binary relations in which the primes and the odd squares are existentially definable, multiplication is existentially definable.</font>
-
-Here $\mathrm{P}$ is the set of primes, $\mathrm{Sq}$ the set of squares $\{0,1,4,9,\dots\}$, and $\tau(n)$ the *number* of divisors of $n$ (so $\tau(6)=4$ and $\tau(9)=3$).
-"Expansion by relations" means that, besides $+$, we may use statements like "$x$ is prime" or "$x$ is a square" as building blocks.
-The third structure, on all the integers $\Z$, also uses Lagrange's theorem that every whole number is a sum of four squares; Part IV gives the details and the credit.
-
-To my knowledge (literature search of December 2026), Theorems A, B and C have not appeared before.
-Two new ideas carry the proof: the *anchoring lemma* (Lemma 5.1, Part III), which recovers the squaring function on all of $\N$ from the squares of the primes and the odd squares, and the one-sided test $\sigma(2N)\geq2\sigma(N)+1$, with equality exactly at the powers of $2$ (Lemma 8.1, Part V), which does the squeezing.
+> *<font color="black">Can a system of equations in $+$ and $\sigma$ say "$z=x\cdot y$"?</font>*
 
 <br>
-## The Road Ahead
-Questions remain, the biggest being: how on earth can $\sigma$, which never multiplies two unknowns, manufacture a product?
-Each of the next posts answers one natural question on the way.
+## From Squares to Products
+Products can be built from squares.
+Expanding $(x+y)^2=x^2+2xy+y^2$ shows that
 
-* **Part II.** *How can an equation tell that a number is prime, or an odd square?* (Lemmas 3.1 and 3.2.)
-* **Part III.** *Can we pin down $x^2$, first for primes and then for every $x$?* (Lemma 4.1, the *prime window*; Corollary 4.2; Lemma 5.1, the *anchoring lemma*; Theorem 5.3.)
-* **Part IV.** *From squaring, can we get multiplication?* Yes, through $(x+y)^2=x^2+y^2+2xy$ (Theorem 6.1), and that proves Theorems A and C.
-* **Part V.** *How do we squeeze a system into one equation?* With the one-sided test $\sigma(2N)\geq2\sigma(N)+1$ (Lemmas 8.1 and 8.2), and that proves Theorem B.
-* **Part VI.** *What exactly has the computer checked, and what is still open?* (The Lean formalization, and Questions 10.1–10.4.)
+$$z=x\cdot y \quad\Longleftrightarrow\quad (x+y)^2=x^2+y^2+2z,$$
 
-Next time: how does $\sigma$ know that a number is prime?
+and $2z$ is just $z+z$.
+So if we could say "$H=h^2$", we could say "$z=x\cdot y$": it holds exactly when there are $a,b,c$ with
+
+$$a=(x+y)^2,\qquad b=x^2,\qquad c=y^2,\qquad a=b+c+z+z.$$
+
+(This is Theorem 6.1 of the paper, and we'll meet it properly once squaring is in hand.)
+
+And squaring is tantalizingly close.
+Lemma 3.2 already tells us when $X$ is an odd square.
+What it doesn't tell us is *which* square $X$ is.
+
+<br>
+## Which Square?
+If we were allowed to say "for every", there would be an easy way to finish.
+The squares $x^2$ and $(x+1)^2=x^2+2x+1$ are neighbours, so $X=x^2$ exactly when $X$ and $X+2x+1$ are both squares with no square strictly between them.
+Putnam showed in 1957 that, once "for every" is allowed, addition and the squares are enough to define multiplication [Put57]; combined with Lemma 3.2, that gives a definition of multiplication from $+$ and $\sigma$, and both structures appear in Ivan Korec's list of structures that define $+$ and $\times$ [Kor01, items 3.8 and 3.9 of Section 2].
+
+But "no square strictly between" is a statement about every number in a range, and an equation can't make it.
+A solution can show you numbers that exist; it can't promise you that some number doesn't.
+So we need a way to pin down which square $X$ is using equations alone.
+
+That is the subject of Part II, and the route there starts, oddly enough, with the squares of primes.
 
 <br>
 
@@ -186,7 +151,7 @@ ___
 
 <br>
 ## Appendix
-This appendix is a side quest for the section **What Can Equations Say?**.
+This appendix is a side quest for the section **Why Products Matter**.
 It works out the remark after Theorem 2.1 in the article: if $z=x\cdot y$ is existentially definable, then no program decides systems of $(+,\sigma)$-equations.
 These steps are standard in the literature on Hilbert's tenth problem (see [Davis73]); they are written out here so that nothing is left for the reader to fill in.
 
@@ -252,14 +217,11 @@ ___
 ## References
 Lemma and theorem numbers follow the article [Jon26]; results numbered A1.x are extra results of this post.
 
-* **[Bes02]** A. Bès, *A survey of arithmetical definability*, in: A Tribute to Maurice Boffa, Soc. Math. Belgique (2002), 1–54.
-* **[Dav72]** M. Davis, *On the number of solutions of Diophantine equations*, Proc. Amer. Math. Soc. **35** (1972), 552–554.
 * **[Davis73]** M. Davis, *Hilbert's tenth problem is unsolvable*, Amer. Math. Monthly **80** (1973), 233–269.
 * **[DPR61]** M. Davis, H. Putnam and J. Robinson, *The decision problem for exponential Diophantine equations*, Ann. of Math. (2) **74** (1961), 425–436.
 * **[Hil00]** D. Hilbert, *Mathematische Probleme*, Nachr. Ges. Wiss. Göttingen, Math.-Phys. Kl. (1900), 253–297; English translation: *Mathematical problems*, Bull. Amer. Math. Soc. **8** (1902), 437–479.
 * **[Jon26]** D. R. Jones, *Equations in addition and the sum-of-divisors function are undecidable*, manuscript (December 2026). Lean formalization: <https://github.com/davidrjones77/plus-sigma-undecidable>.
 * **[Kor01]** I. Korec, *A list of arithmetical structures complete with respect to the first-order definability*, Theoret. Comput. Sci. **257** (2001), 115–151.
 * **[Mat70]** Yu. V. Matiyasevich, *Enumerable sets are Diophantine*, Soviet Math. Dokl. **11** (1970), 354–358.
-* **[Pres29]** M. Presburger, *Über die Vollständigkeit eines gewissen Systems der Arithmetik ganzer Zahlen, in welchem die Addition als einzige Operation hervortritt*, in: Comptes Rendus du I Congrès de Mathématiciens des Pays Slaves, Warsaw (1929), 92–101.
 * **[Put57]** H. Putnam, *Decidability and essential undecidability*, J. Symbolic Logic **22** (1957), 39–54.
 * **[Tur36]** A. M. Turing, *On computable numbers, with an application to the Entscheidungsproblem*, Proc. London Math. Soc. (2) **42** (1936–37), 230–265.
