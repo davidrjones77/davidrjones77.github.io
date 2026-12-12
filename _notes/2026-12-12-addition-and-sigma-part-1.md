@@ -1,14 +1,17 @@
 ---
 permalink: /notes/addition-and-sigma-part-1/
 layout: post
-title:  "Addition and the Sum of Divisors, Part I: A Simple Question"
+title:  "Addition and the Sum of Divisors, Part I: A First Question"
 date:   2026-12-12 12:55:00 -0500
 categories: logic number_theory
 katex: True
 ---
-Here's an interesting one.
+Here's an interesting one, but before I can ask it, I need to introduce a function.
 
-Take the whole numbers, and allow yourself just two tools: addition, and the sum of divisors, which we'll call $\sigma$. So $\sigma(6)=1+2+3+6=12$, and $\sigma(7)=1+7=8$.
+For a whole number $n\geq1$, let $\sigma(n)$ be the sum of the positive divisors of $n$. So $\sigma(6)=1+2+3+6=12$, and $\sigma(7)=1+7=8$.
+
+Now the question.
+Take the whole numbers, and allow yourself just two tools: addition and $\sigma$.
 With these you can write equations like
 
 $$\sigma(x)=x+1 \qquad\text{or}\qquad \sigma(\sigma(x)+y)=x+y+7,$$
@@ -20,11 +23,11 @@ Could you write a computer program that always tells you which?
 Or could you prove that nobody ever can?
 
 Where does a question like this come from?
-We start with a much simpler one.
+We start with a more basic one.
 
 <br>
 ## Motivation
-> ***<font color="purple">Simple Question</font>***: *<font color="black">If I give you an equation, can you always tell whether it has a solution?</font>*
+> ***<font color="purple">First Question</font>***: *<font color="black">If I give you an equation, can you always tell whether it has a solution?</font>*
 
 Throughout, we work with the whole numbers $\N=\{0,1,2,3,\dots\}$.
 
@@ -107,7 +110,7 @@ In this language our opening question, for systems, asks whether the **existenti
 So equations in $+$ and $\sigma$ can say "is prime", "is even" and "is at most".
 Here is the natural next thing to ask.
 
-> ***<font color="purple">Simple Question 2</font>***: *<font color="black">Can equations in $+$ and $\sigma$ say "$z=x\cdot y$"?</font>*
+> ***<font color="purple">Second Question</font>***: *<font color="black">Can equations in $+$ and $\sigma$ say "$z=x\cdot y$"?</font>*
 
 If they can, our opening question is settled.
 Every polynomial equation could then be rewritten as a system of $(+,\sigma)$-equations with the same solutions, and a program deciding those systems would decide polynomial equations too, which DPRM says is impossible.
@@ -118,21 +121,21 @@ If we may also say "for every" and "not", this question was answered long ago.
 Putnam showed in 1957 that, in that richer language, multiplication can be defined from addition and the set of squares [Put57].
 Since an odd number $x$ is a square exactly when $\sigma(x)$ is odd (Lemma 3.2, coming in Part II), multiplication can then be defined from $+$ and $\sigma$ too; both appear in Ivan Korec's list of structures that can define $+$ and $\times$ [Kor01, items 3.8 and 3.9 of Section 2].
 But those definitions need "for every", and an equation can't say "for every": a solution can point at numbers that exist, but it can't promise that some number doesn't.
-So ***<font color="purple">Simple Question 2</font>*** is a genuinely new question.
+So ***<font color="purple">Second Question</font>*** is a genuinely new question.
 
 <br>
 ## One Equation or Many?
 There is one more wrinkle.
-Our opening question is about a single equation, while ***<font color="purple">Simple Question 2</font>*** produces *systems* of equations.
+Our opening question is about a single equation, while ***<font color="purple">Second Question</font>*** produces *systems* of equations.
 Hilbert also asked about single equations, and for polynomials the difference doesn't matter: $P_1=\dots=P_k=0$ is equivalent to $P_1^2+\dots+P_k^2=0$, because a sum of squares of integers vanishes only when every term does.
 So any system of polynomial equations squeezes into one equation.
 But the trick squares things, and squaring is multiplication, which is exactly what we don't have.
 
-> ***<font color="purple">Simple Question 3</font>***: *<font color="black">Can a system of $(+,\sigma)$-equations be squeezed into a single $(+,\sigma)$-equation?</font>*
+> ***<font color="purple">Third Question</font>***: *<font color="black">Can a system of $(+,\sigma)$-equations be squeezed into a single $(+,\sigma)$-equation?</font>*
 
 <br>
 ## The Answer
-The answer to both simple questions is yes.
+The answer to the second and third questions is yes.
 Here are the three main results of the article [Jon26], exactly as stated there.
 
 > ***<font color="purple">Theorem A</font>***
