@@ -7,19 +7,14 @@ categories: logic number_theory
 katex: True
 ---
 ## The Question
-Here is a function you may not have met: $\sigma(n)$ adds up all the divisors of $n$.
-For example, the divisors of $6$ are $1,2,3$ and $6$, so
+Write $\sigma(n)$ for the sum of the positive divisors of $n$; for example, $\sigma(6)=1+2+3+6=12$.
+Equations built from unknowns, whole-number constants, addition and $\sigma$, such as
 
-$$\sigma(6)=1+2+3+6=12.$$
+$$\sigma(x)=x+1 \qquad\text{or}\qquad \sigma(\sigma(x)+y)=x+y+7,$$
 
-Now build equations out of whole numbers, unknowns, addition and $\sigma$, nested however you like, such as
+may or may not have solutions in the whole numbers.
 
-$$\sigma(x)=x+1 \qquad\text{or}\qquad \sigma(\sigma(x)+y)=x+y+7.$$
-
-Does a given equation like this have a solution in whole numbers?
-Could a computer always tell you?
-
-> ***<font color="purple">Brain Teaser</font>***: *<font color="black">Is there a computer program that can look at any equation built from addition and $\sigma$, and always tell you whether it has a solution?</font>*
+> ***<font color="purple">Brain Teaser</font>***: *<font color="black">Is there an algorithm that takes any equation built from addition and $\sigma$, and decides whether it has a solution in the whole numbers?</font>*
 
 Where does a question like this come from?
 We start with a much simpler one.
@@ -30,24 +25,22 @@ We start with a much simpler one.
 
 Throughout, we work with the whole numbers $\N=\{0,1,2,3,\dots\}$.
 
-One approach is to search: try every possible value of the unknowns, one after another.
-If a solution exists, the search finds it eventually.
-So far, so good!
-But if there is no solution, the search runs forever, and we never get to say "no".
+The obvious approach is to search through all values of the unknowns.
+If a solution exists, the search finds it; if none exists, the search runs forever and never answers "no".
 
 For polynomial equations, built from unknowns and integers using addition, subtraction and multiplication, this is the tenth problem on David Hilbert's famous list of 1900 [Hil00].
-Hilbert asked for a method, which today means a computer program, that takes any polynomial equation, always stops, and correctly answers "yes, there is a solution" or "no, there is none".
+Hilbert asked for a method (in today's terms, an algorithm) that takes any polynomial equation, always halts, and correctly answers "yes, there is a solution" or "no, there is none".
 
 It took seventy years to settle, and the answer is **no**.
-Martin Davis, Hilary Putnam and Julia Robinson proved in 1961 that no such program exists for the bigger class of *exponential* equations, in which unknowns may also appear as exponents [DPR61].
+Martin Davis, Hilary Putnam and Julia Robinson proved in 1961 that no such algorithm exists for the larger class of *exponential* equations, in which unknowns may also appear as exponents [DPR61].
 In 1970 Yuri Matiyasevich finished the job by showing that exponentiation can itself be expressed by polynomial equations [Mat70].
-Davis wrote the whole story up in 1973 [Davis73].
+Davis gave a complete exposition in 1973 [Davis73].
 The result is called the DPRM theorem, after the four of them, and its exact statement is ***<font color="purple">Theorem 2.1 (DPRM)</font>*** in the **Appendix**.
 It is the one big theorem we will borrow without proof, because its proof would fill a book.
 (It has been checked by computer, too; Part VI gives the details and the credits.)
 
-Hang on, though: how can anyone prove that *no* program exists?
-That sounds like a claim about every program anyone could ever write.
+Hang on, though: how can anyone prove that *no* algorithm exists?
+That is a claim about every program anyone could ever write.
 **Lemma A1.2** in the Appendix shows how it is done, with the classic example that goes back to Alan Turing [Tur36].
 
 <br>
@@ -55,13 +48,13 @@ That sounds like a claim about every program anyone could ever write.
 So multiplication makes equations undecidable.
 But is it the multiplication that does the damage?
 
-Take multiplication away, keep only addition, and the answer flips: Mojżesz Presburger showed in 1929 that a program *can* decide every statement about whole numbers built from addition alone [Pres29].
+Take multiplication away and the answer flips: Mojżesz Presburger showed in 1929 that the full first-order theory of the whole numbers with addition alone is decidable [Pres29].
 
 * Addition alone: decidable [Pres29].
 * Addition and multiplication: undecidable [DPR61, Mat70].
 
 Somewhere between the two, decidability is lost.
-For almost a century people have explored that in-between zone, adding to addition some weaker relative of multiplication and asking whether a program can still decide everything; Alexis Bès's survey tells that story [Bes02].
+Much work since has explored that zone, expanding Presburger arithmetic by some weak form of multiplication and asking which expansions stay decidable; see Alexis Bès's survey [Bes02].
 
 And $\sigma$ lives right in that zone.
 Multiplication hides inside it, since divisors are defined by products.
@@ -70,27 +63,19 @@ That is why our ***<font color="purple">Brain Teaser</font>*** is a real questio
 
 <br>
 ## Equations in $+$ and $\sigma$
-To answer it, we first need to be precise about what our equations are.
-
-A **divisor** of a whole number $n\geq1$ is a whole number $d\geq1$ such that $n=d\cdot e$ for some whole number $e$.
-For example, the divisors of $9$ are $1,3$ and $9$.
-The **sum-of-divisors function** is
+First, let's be precise about the equations.
+The sum of divisors is
 
 $$\sigma(n)=\sum_{d\mid n}d \qquad (n\geq1),$$
 
-where $d\mid n$ means "$d$ is a divisor of $n$".
-We also set $\sigma(0)=0$, so that $\sigma$ makes sense on all of $\N$.
-A few more values:
-
-<center>$$\begin{aligned}
-\sigma(1)&=1, & \sigma(7)&=1+7=8, & \sigma(9)&=1+3+9=13.
-\end{aligned}$$</center>
+the sum running over the positive divisors $d$ of $n$, and we set $\sigma(0)=0$ so that $\sigma$ is defined on all of $\N$.
+For example $\sigma(1)=1$, $\sigma(7)=8$ and $\sigma(9)=1+3+9=13$.
 
 A **$(+,\sigma)$-term** is anything built from unknowns $x,y,z,\dots$ and constants $0,1,2,\dots$ using addition and $\sigma$, nested as deeply as we like:
 
 $$x, \qquad 7, \qquad x+y+3, \qquad \sigma(x+1), \qquad \sigma(\sigma(x))+2x.$$
 
-Here $2x$ is shorthand for $x+x$; multiplying by a *constant* is just repeated addition.
+Multiplication by a constant is allowed, as repeated addition ($2x$ is $x+x$).
 A **$(+,\sigma)$-equation** is an equation $s=t$ between two such terms, and a **system** is a finite list of equations that must all hold at once.
 A **solution** in $\N$ gives each unknown a whole number so that every equation holds.
 
@@ -101,27 +86,19 @@ Before we can tell whether equations can be decided, we need to know what they c
 Look at $\sigma(7)=7+1$.
 A prime $p$ has only the divisors $1$ and $p$, so $\sigma(p)=p+1$.
 In Part II we prove the converse (Lemma 3.1): $\sigma(x)=x+1$ happens *only* when $x$ is prime.
-So the single equation $\sigma(x)=x+1$ is a prime detector!
+So the single equation $\sigma(x)=x+1$ picks out exactly the primes.
 
 Other statements need a helper unknown.
-The number $x$ is even exactly when there is a $y$ with $x=y+y$.
-And "less than or equal to" works the same way.
-
-> ***<font color="purple">Lemma S1.1</font>***
-> <font color="black">For $u,v\in\N$, $u\leq v$ if and only if there is $k\in\N$ with $u+k=v$. Likewise, $u<v$ if and only if there is $k\in\N$ with $u+k+1=v$.</font>
->
-> ***<font color="purple">Proof</font>***
-> <font color="black">If $u\leq v$, take $k=v-u$, which is a whole number; then $u+k=v$. Conversely, if $u+k=v$ with $k\geq0$, then $v-u=k\geq0$, so $u\leq v$. For the strict version, $u<v$ means $u+1\leq v$, and we apply the first part to $u+1$ and $v$.</font>
-
-So we may use $\leq$ and $<$ freely in our systems: each one costs a single helper unknown.
-The helpers are *witnesses*: the statement is true exactly when witnesses exist.
+The number $x$ is even exactly when $x=y+y$ for some $y$, and $u\leq v$ exactly when $u+k=v$ for some $k$ (take $k=v-u$); likewise $u<v$ exactly when $u+k+1=v$ for some $k$.
+So we may use $\leq$ and $<$ freely in our systems, at the cost of one helper unknown each.
+The helpers are *witnesses*: the statement holds exactly when witnesses exist.
 That is the idea behind the key definition of the article [Jon26, Section 2].
 
 > ***<font color="purple">Definition (existentially definable)</font>***
 > <font color="black">A relation $R\subseteq\N^k$ is *existentially definable* in $\langle\N;+,\sigma,0,1\rangle$ if there is a system of $(+,\sigma)$-equations in unknowns $x_1,\dots,x_k,y_1,\dots,y_m$ such that a tuple $(x_1,\dots,x_k)$ lies in $R$ exactly when there are values of $y_1,\dots,y_m$ that make every equation of the system true.</font>
 
 "Existential" refers to the "there exist $y_1,\dots,y_m$".
-The notation $\langle\N;+,\sigma,0,1\rangle$ is just a list of what we are allowed to use: whole numbers, addition, $\sigma$, and constants.
+The notation $\langle\N;+,\sigma,0,1\rangle$ lists what we may use: the whole numbers, addition, $\sigma$ and constants.
 In this language our ***<font color="purple">Brain Teaser</font>*** asks whether the **existential theory** of $\langle\N;+,\sigma,0,1\rangle$ is decidable: is there a program that decides, for every system of $(+,\sigma)$-equations, whether it has a solution?
 
 So equations in $+$ and $\sigma$ can say "is prime", "is even" and "is at most".
@@ -144,14 +121,7 @@ So ***<font color="purple">Simple Question 2</font>*** is a genuinely new questi
 ## One Equation or Many?
 There is one more wrinkle.
 Our ***<font color="purple">Brain Teaser</font>*** is about a single equation, while ***<font color="purple">Simple Question 2</font>*** produces *systems* of equations.
-Hilbert also asked about single equations, and for polynomials the difference doesn't matter, thanks to a neat trick.
-
-> ***<font color="purple">Lemma S1.2</font>***
-> <font color="black">Let $P_1,\dots,P_k$ be integers. Then $P_1=P_2=\dots=P_k=0$ if and only if $P_1^2+P_2^2+\dots+P_k^2=0$.</font>
->
-> ***<font color="purple">Proof</font>***
-> <font color="black">If every $P_i=0$, the sum of squares is $0$. Conversely, every square is at least $0$. So if some $P_j\neq0$, then $P_j^2\geq1$, and the sum is at least $P_j^2\geq1$, so it is not $0$.</font>
-
+Hilbert also asked about single equations, and for polynomials the difference doesn't matter: $P_1=\dots=P_k=0$ is equivalent to $P_1^2+\dots+P_k^2=0$, because a sum of squares of integers vanishes only when every term does.
 So any system of polynomial equations squeezes into one equation.
 But the trick squares things, and squaring is multiplication, which is exactly what we don't have.
 
@@ -274,7 +244,7 @@ ___
 
 <br>
 ## References
-Lemma and theorem numbers follow the article [Jon26]; results numbered S1.x and A1.x are extra results of this post.
+Lemma and theorem numbers follow the article [Jon26]; results numbered A1.x are extra results of this post.
 
 * **[Bes02]** A. Bès, *A survey of arithmetical definability*, in: A Tribute to Maurice Boffa, Soc. Math. Belgique (2002), 1–54.
 * **[Dav72]** M. Davis, *On the number of solutions of Diophantine equations*, Proc. Amer. Math. Soc. **35** (1972), 552–554.
