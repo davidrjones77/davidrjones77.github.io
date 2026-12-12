@@ -1,6 +1,8 @@
 ---
+permalink: /notes/addition-and-sigma-part-1/
 layout: post
 title:  "Addition and the Sum of Divisors, Part I: A Simple Question"
+date:   2026-12-12 12:55:00 -0500
 categories: logic number_theory
 katex: True
 ---
