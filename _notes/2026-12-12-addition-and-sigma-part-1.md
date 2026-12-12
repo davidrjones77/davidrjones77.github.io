@@ -6,28 +6,32 @@ date:   2026-12-12 12:55:00 -0500
 categories: logic number_theory
 katex: True
 ---
-I'd like to put a question to you, but it involves a function that needs a proper introduction first.
+I've got a question for you. It's a good one, I promise, but it involves a function we need to meet first.
 
-For a whole number $n\geq1$, let $\sigma(n)$ be the sum of the positive divisors of $n$.
-The divisors of $12$ are $1,2,3,4,6$ and $12$, so $\sigma(12)=28$; the divisors of $7$ are just $1$ and $7$, so $\sigma(7)=8$.
-It's convenient to set $\sigma(0)=0$ as well, so that $\sigma$ is defined on every whole number.
+For a whole number $n\geq1$, $\sigma(n)$ is the sum of the positive divisors of $n$.
+Twelve has divisors $1,2,3,4,6$ and $12$, so $\sigma(12)=28$.
+Seven is more modest, with just $1$ and $7$, so $\sigma(7)=8$.
+We'll also set $\sigma(0)=0$, so that $\sigma$ is defined on every whole number.
 
-Now the question.
-Suppose you may write equations using whole-number unknowns, whole-number constants, addition and $\sigma$, such as
+Here's the question.
+You're allowed to write equations using unknowns, whole-number constants, addition and $\sigma$, and nothing else.
+Things like
 
 $$\sigma(x)=x+1 \qquad\text{or}\qquad \sigma(\sigma(x)+y)=x+y+7,$$
 
-nesting $\sigma$ as deeply as you like.
-Is there an algorithm that takes any such equation and decides whether it has a solution in the whole numbers?
+with $\sigma$ nested as deeply as you like.
+Is there an algorithm that can look at any equation like this and tell you whether it has a solution in the whole numbers?
 
-Either answer would be worth knowing.
-A "yes" would mean an algorithm waiting to be found.
-A "no" would mean a proof that no algorithm can ever exist, which is a strange thing to be able to prove.
+Think about that for a moment.
+If the answer is yes, somebody has to find that algorithm.
+If the answer is no, somebody has to *prove* that no algorithm can ever exist, and how would you even begin to prove a thing like that?
+
+Let's find out.
 
 <br>
 ## A Closer Look at $\sigma(x)=x+1$
-Before deciding anything about these equations, it seems wise to get to know them.
-Let's take the first one, $\sigma(x)=x+1$, and simply try some values.
+We can't hope to decide anything about these equations until we know them a bit better.
+So let's poke at the very first one, $\sigma(x)=x+1$, and see what happens.
 
 <center>$$\begin{array}{c|cccccccccccc}
 x & 1&2&3&4&5&6&7&8&9&10&11&12 \\ \hline
@@ -35,9 +39,13 @@ x & 1&2&3&4&5&6&7&8&9&10&11&12 \\ \hline
 x+1 & 2&\color{red}3&\color{red}4&5&\color{red}6&7&\color{red}8&9&10&11&\color{red}12&13
 \end{array}$$</center>
 
-The two rows agree at $x=2,3,5,7,11$: exactly the primes.
-That part is no accident, since a prime $p$ has only the divisors $1$ and $p$, so $\sigma(p)=1+p$.
-The real question is whether *only* the primes work.
+Look at where the two rows agree: $x=2,3,5,7,11$.
+Those are the primes!
+
+Part of that is easy to explain.
+A prime $p$ has exactly two divisors, $1$ and $p$, so of course $\sigma(p)=1+p$.
+The interesting question is the converse.
+Could some composite number sneak in and satisfy the equation too?
 
 > ***<font color="purple">Lemma 3.1</font>***
 > <font color="black">For $n\in\N$, $\sigma(n)=n+1$ if and only if $n$ is prime.</font>
@@ -46,23 +54,29 @@ The real question is whether *only* the primes work.
 > <font color="blue"><i>$n=0$ and $n=1$:</i></font> <font color="black">$\sigma(0)=0\neq1$ and $\sigma(1)=1\neq2$, and neither $0$ nor $1$ is prime, so both sides of the claim are false.</font><br><br>
 > <font color="blue"><i>$n\geq2$:</i></font> <font color="black">now $1$ and $n$ are two different divisors of $n$, so $\sigma(n)-(n+1)$ is the sum of the divisors of $n$ other than $1$ and $n$. A sum of positive numbers is $0$ exactly when it has no terms. So $\sigma(n)=n+1$ exactly when $n$ has no divisors besides $1$ and $n$, which is what it means for $n$ to be prime.</font>
 
-So an equation built from nothing but addition and $\sigma$ can say "$x$ is prime".
-That is more than one might expect from a single line.
+No sneaking allowed.
+With nothing but addition and $\sigma$, we've written an equation that says "$x$ is prime".
+Not bad for one line.
 
 <br>
 ## What Else Can $\sigma$ See?
-If $\sigma$ can spot primes, what else can it spot?
-A cheap thing to look at is whether $\sigma(n)$ is odd or even.
-Here are the odd numbers up to $25$:
+That raises a tempting question: if $\sigma$ can spot primes, what else is it quietly noticing?
+
+The cheapest thing to check is whether $\sigma(n)$ comes out odd or even.
+Let's try the odd numbers up to $25$.
 
 <center>$$\begin{array}{c|ccccccccccccc}
 n & \color{red}1&3&5&7&\color{red}9&11&13&15&17&19&21&23&\color{red}{25} \\ \hline
 \sigma(n) & \color{red}1&4&6&8&\color{red}{13}&12&14&24&18&20&32&24&\color{red}{31}
 \end{array}$$</center>
 
-The sum is odd at $n=1,9,25$, the odd squares; continue the table and the next ones are $49$ and $81$.
-Why would the parity of a sum of divisors care about squares?
-Two small observations explain it: every divisor of an odd number is odd, and divisors come in pairs, $d$ with $n/d$.
+Mostly even, but three odd values pop up, at $n=1$, $9$ and $25$.
+Squares!
+Push the table further and the next odd values turn up at $49$ and $81$.
+That's hard to write off as a coincidence.
+
+But why on earth would the parity of a sum of divisors care whether $n$ is a square?
+The explanation is surprisingly short, and it comes down to two facts: every divisor of an odd number is odd, and divisors come in pairs, $d$ with $n/d$.
 
 > ***<font color="purple">Lemma 3.2</font>***
 > <font color="black">For odd $n$, $\sigma(n)$ is odd if and only if $n$ is a square. Hence the set of odd squares is defined by</font>
@@ -74,76 +88,89 @@ Two small observations explain it: every divisor of an odd number is odd, and di
 > <font color="blue"><i>Pairing:</i></font> <font color="black">if $d$ is a divisor of $n$, so is $n/d$, and the partner of $n/d$ is $d$ again. A divisor is its own partner exactly when $d=n/d$, that is, $d^2=n$. If $n$ is not a square, no divisor is its own partner, so the divisors split into pairs and $\tau(n)$ is even. If $n=m^2$, then $m$ is the only divisor that is its own partner (the only positive solution of $d^2=m^2$ is $d=m$), and the remaining divisors split into pairs, so $\tau(n)$ is odd.</font><br><br>
 > <font color="blue"><i>The definition:</i></font> <font color="black">$n$ is odd exactly when $n=2j+1$ for some $j\in\N$, and $\sigma(n)$ is odd exactly when $\sigma(n)=2k+1$ for some $k\in\N$. By the two steps above, both hold exactly when $n$ is an odd square.</font>
 
-For instance, the divisors of $45$ pair off as $1\cdot45$, $3\cdot15$ and $5\cdot9$, and $\sigma(45)=78$ is even; the divisors of $49$ are $1\cdot49$ and $7$ on its own, and $\sigma(49)=57$ is odd.
+To see the pairing in action, the divisors of $45$ pair off as $1\cdot45$, $3\cdot15$ and $5\cdot9$, and sure enough $\sigma(45)=78$ is even.
+The divisors of $49$ are $1\cdot49$ and a lonely $7$ with no partner, and $\sigma(49)=57$ is odd.
+
+So $\sigma$ can see odd squares, too.
 
 <br>
 ## Saying Things with Equations
-The unknowns $j$ and $k$ in Lemma 3.2 deserve a second look.
-They are helpers, or *witnesses*: "$n$ is an odd square" is true exactly when values of $j$ and $k$ exist that make both equations hold.
-Order works the same way, since $u\leq v$ exactly when $u+k=v$ for some $k$ (take $k=v-u$), and $u<v$ exactly when $u+k+1=v$ for some $k$.
+Look again at how Lemma 3.2 says "$n$ is an odd square".
+It uses two extra unknowns, $j$ and $k$, that aren't part of the statement at all.
+They're witnesses: they're there to vouch that $n$ is odd and that $\sigma(n)$ is odd, and the statement is true exactly when such witnesses can be found.
+The same trick handles order: $u\leq v$ exactly when $u+k=v$ for some $k$ (take $k=v-u$), and $u<v$ exactly when $u+k+1=v$ for some $k$.
 
-The paper [Jon26, Section 2] gives this idea a name.
+The trick is important enough to deserve a name, and the paper [Jon26, Section 2] gives it one.
 
 > ***<font color="purple">Definition (existentially definable)</font>***
 > <font color="black">A relation $R\subseteq\N^k$ is *existentially definable* in $\langle\N;+,\sigma,0,1\rangle$ if there is a system of $(+,\sigma)$-equations in unknowns $x_1,\dots,x_k,y_1,\dots,y_m$ such that a tuple $(x_1,\dots,x_k)$ lies in $R$ exactly when there are values of $y_1,\dots,y_m$ that make every equation of the system true.</font>
 
-Here a $(+,\sigma)$-equation is an equation like the ones in our opening question, a system is a finite list of them that must hold together, and $\langle\N;+,\sigma,0,1\rangle$ is shorthand for what we're allowed to use.
+A $(+,\sigma)$-equation is just an equation like the ones in our opening question, a system is a finite list of them that must all hold at once, and $\langle\N;+,\sigma,0,1\rangle$ is shorthand for the toolkit we're allowed.
 
-So far we can say "is prime", "is an odd square" and "is at most".
-What we can't obviously say is anything about *products*.
-Multiplying by a constant is fine, as repeated addition ($3x$ is $x+x+x$), but there's no way to write $x\cdot y$ for two unknowns.
+Let's take stock.
+We can say "is prime", "is an odd square" and "is at most".
+So what *can't* we say?
+
+There's one glaring hole: products.
+Multiplying by a constant is fine, since $3x$ is just $x+x+x$, but there's no way to write $x\cdot y$ for two unknowns.
+Hold that thought, because it's about to become the whole story.
 
 <br>
 ## Why Products Matter
-That gap turns out to be the whole question.
+Imagine for a moment that we *were* allowed multiplication.
+Then our opening question would be one of the most famous problems in mathematics.
 
-Allow multiplication, and our opening question becomes one of the most famous in mathematics.
-In 1900 David Hilbert asked for a method to decide whether a polynomial equation has a solution in integers; it was the tenth problem on his list [Hil00].
-The answer is that no algorithm can do it.
-Martin Davis, Hilary Putnam and Julia Robinson proved this in 1961 for the larger class of exponential equations, where unknowns may appear as exponents [DPR61], and Yuri Matiyasevich completed the proof in 1970 by showing that exponentiation can be expressed by polynomial equations [Mat70]; Davis gave a complete exposition in 1973 [Davis73].
-The precise statement, the DPRM theorem, is ***<font color="purple">Theorem 2.1</font>*** in the **Appendix**.
-It's the one result in this series that we use without proof.
+In 1900 David Hilbert asked for a method to decide whether a polynomial equation has a solution in integers; it was the tenth problem on his celebrated list [Hil00].
+It took seventy years, but the answer came back: no algorithm can do it.
+Martin Davis, Hilary Putnam and Julia Robinson proved this in 1961 for the larger class of exponential equations, where unknowns may also appear as exponents [DPR61], and Yuri Matiyasevich finished the job in 1970 by showing that exponentiation can be expressed by polynomial equations [Mat70]; Davis wrote up the complete story in 1973 [Davis73].
+The exact statement, the DPRM theorem, is ***<font color="purple">Theorem 2.1</font>*** in the **Appendix**, and it's the one result in this series we'll borrow without proof.
 
-(How can anyone prove that *no* algorithm exists? The classic example, which goes back to Alan Turing [Tur36], is worked out as **Lemma A1.2** in the Appendix.)
+(If you're wondering how anyone can prove that *no* algorithm exists, you're asking exactly the right question. The classic example goes back to Alan Turing [Tur36], and it's worked out as **Lemma A1.2** in the Appendix.)
 
-Now suppose a system of $(+,\sigma)$-equations could say "$z=x\cdot y$".
-Then every polynomial equation could be translated into a system of $(+,\sigma)$-equations with the same solutions, so an algorithm for $(+,\sigma)$-systems would decide polynomial equations too, which DPRM rules out.
-The **Appendix** carries out the translation (Lemmas A1.1 and A1.3).
+Now here's why that detour matters.
+Suppose a system of $(+,\sigma)$-equations could somehow say "$z=x\cdot y$".
+Then every polynomial equation could be translated into a system of $(+,\sigma)$-equations with exactly the same solutions (the Appendix does this, in Lemmas A1.1 and A1.3).
+An algorithm for our equations would then decide polynomial equations too, and DPRM says that's impossible.
 
-Our opening question was about a single equation, and this argument gives systems; squeezing a system into one equation is a separate trick, which comes later in the series.
-For now, the question has become concrete.
+(Strictly speaking, that argument is about systems of equations, while our opening question asked about a single one. Squeezing a whole system into one equation is a trick of its own, and we'll get to it later in the series.)
+
+So everything comes down to one question.
 
 > *<font color="black">Can a system of equations in $+$ and $\sigma$ say "$z=x\cdot y$"?</font>*
 
 <br>
 ## From Squares to Products
-Products can be built from squares.
-Expanding $(x+y)^2=x^2+2xy+y^2$ shows that
+Multiplication sounds like a tall order, but there's a classic shortcut: products can be built out of squares.
+Expanding $(x+y)^2=x^2+2xy+y^2$ gives
 
 $$z=x\cdot y \quad\Longleftrightarrow\quad (x+y)^2=x^2+y^2+2z,$$
 
 and $2z$ is just $z+z$.
-So if we could say "$H=h^2$", we could say "$z=x\cdot y$": it holds exactly when there are $a,b,c$ with
+So squaring is all we need.
+If we could say "$H=h^2$", then "$z=x\cdot y$" would hold exactly when there are $a,b,c$ with
 
 $$a=(x+y)^2,\qquad b=x^2,\qquad c=y^2,\qquad a=b+c+z+z.$$
 
-(This is Theorem 6.1 of the paper, and we'll meet it properly once squaring is in hand.)
+(This is Theorem 6.1 of the paper, and we'll come back to it properly once squaring is in hand.)
 
-And squaring is tantalizingly close.
-Lemma 3.2 already tells us when $X$ is an odd square.
-What it doesn't tell us is *which* square $X$ is.
+And here's the tantalizing part: we're already halfway there.
+Lemma 3.2 lets us say "$X$ is an odd square".
+What it doesn't tell us is *which* square.
+Knowing that $X$ is some odd square is a long way from knowing that $X=25$.
 
 <br>
 ## Which Square?
-If we were allowed to say "for every", there would be an easy way to finish.
+If we were allowed to say "for every", this would be easy.
 The squares $x^2$ and $(x+1)^2=x^2+2x+1$ are neighbours, so $X=x^2$ exactly when $X$ and $X+2x+1$ are both squares with no square strictly between them.
-Putnam showed in 1957 that, once "for every" is allowed, addition and the squares are enough to define multiplication [Put57]; combined with Lemma 3.2, that gives a definition of multiplication from $+$ and $\sigma$, and both structures appear in Ivan Korec's list of structures that define $+$ and $\times$ [Kor01, items 3.8 and 3.9 of Section 2].
+In fact Putnam showed in 1957 that, once "for every" is allowed, addition and the squares are enough to define multiplication [Put57]; combined with Lemma 3.2, that gives a definition of multiplication from $+$ and $\sigma$, and both structures appear in Ivan Korec's list of structures that define $+$ and $\times$ [Kor01, items 3.8 and 3.9 of Section 2].
 
-But "no square strictly between" is a statement about every number in a range, and an equation can't make it.
-A solution can show you numbers that exist; it can't promise you that some number doesn't.
-So we need a way to pin down which square $X$ is using equations alone.
+But "no square strictly between" is a claim about every number in a range, and equations can't make claims like that.
+A solution can show you numbers that exist.
+It can't promise you that some number doesn't.
 
-That is the subject of Part II, and the route there starts, oddly enough, with the squares of primes.
+So here's the puzzle we're left with: using equations alone, can we pin down *which* square $X$ is?
+
+Part II takes a shot at it, and the way in starts somewhere you might not expect: with the squares of primes.
 
 <br>
 
