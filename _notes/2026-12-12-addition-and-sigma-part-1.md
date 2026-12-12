@@ -17,7 +17,7 @@ Suppose we may write equations using unknowns, whole-number constants, addition 
 
 $$\sigma(x)=x+1 \qquad\text{or}\qquad \sigma(\sigma(x)+y)=x+y+7,$$
 
-with $\sigma$ nested as deeply as you like.
+with $\sigma$ nested as deeply as we like.
 Is there an algorithm that takes any such equation and decides whether it has a solution in the whole numbers?
 
 Either answer would be worth knowing.
