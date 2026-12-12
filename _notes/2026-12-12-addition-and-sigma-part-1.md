@@ -44,7 +44,7 @@ Part of that is easy to explain.
 A prime $p$ has exactly two divisors, $1$ and $p$, so of course $\sigma(p)=1+p$.
 The interesting question is the converse: is it *only* the primes?
 
-> ***<font color="purple">Lemma 3.1</font>***
+> ***<font color="purple">Lemma 1</font>***
 > <font color="black">For $n\in\N$, $\sigma(n)=n+1$ if and only if $n$ is prime.</font>
 >
 > ***<font color="purple">Proof</font>***
@@ -74,7 +74,7 @@ That's hard to write off as a coincidence.
 But why would the parity of a sum of divisors care whether $n$ is a square?
 The explanation is surprisingly short, and it comes down to two facts: every divisor of an odd number is odd, and divisors come in pairs, $d$ with $n/d$.
 
-> ***<font color="purple">Lemma 3.2</font>***
+> ***<font color="purple">Lemma 2</font>***
 > <font color="black">For odd $n$, $\sigma(n)$ is odd if and only if $n$ is a square. Hence the set of odd squares is defined by</font>
 > <font color="black">$$\mathrm{OddSq}(n)\ :\Longleftrightarrow\ \exists j\,\exists k\ \bigl[\,n=2j+1\ \wedge\ \sigma(n)=2k+1\,\bigr].$$</font>
 >
@@ -91,7 +91,7 @@ So $\sigma$ can see odd squares, too.
 
 <br>
 ## Saying Things with Equations
-It's worth looking again at how Lemma 3.2 says "$n$ is an odd square".
+It's worth looking again at how Lemma 2 says "$n$ is an odd square".
 It uses two extra unknowns, $j$ and $k$, that aren't part of the statement at all.
 They're witnesses: they're there to vouch that $n$ is odd and that $\sigma(n)$ is odd, and the statement is true exactly when such witnesses can be found.
 The same trick handles order: $u\leq v$ exactly when $u+k=v$ for some $k$ (take $k=v-u$), and $u<v$ exactly when $u+k+1=v$ for some $k$.
@@ -119,13 +119,13 @@ Then our opening question would be one of the most famous problems in mathematic
 In 1900 David Hilbert asked for a method to decide whether a polynomial equation has a solution in integers; it was the tenth problem on his celebrated list [Hil00].
 It took seventy years, but the answer came back: no algorithm can do it.
 Martin Davis, Hilary Putnam and Julia Robinson proved this in 1961 for the larger class of exponential equations, where unknowns may also appear as exponents [DPR61], and Yuri Matiyasevich finished the job in 1970 by showing that exponentiation can be expressed by polynomial equations [Mat70]; Davis wrote up the complete story in 1973 [Davis73].
-The exact statement, the DPRM theorem, is ***<font color="purple">Theorem 2.1</font>*** in the **Appendix**, and it's the one result in this series we'll borrow without proof.
+The exact statement, the DPRM theorem, is ***<font color="purple">Theorem A.2</font>*** in the **Appendix**, and it's the one result in this series we'll borrow without proof.
 
-(How can anyone prove that *no* algorithm exists? The classic example goes back to Alan Turing [Tur36], and it's worked out as **Lemma A1.2** in the Appendix.)
+(How can anyone prove that *no* algorithm exists? The classic example goes back to Alan Turing [Tur36], and it's worked out as **Lemma A.3** in the Appendix.)
 
 Now here's why that detour matters.
 Suppose a system of $(+,\sigma)$-equations could somehow say "$z=x\cdot y$".
-Then every polynomial equation could be translated into a system of $(+,\sigma)$-equations with exactly the same solutions (the Appendix does this, in Lemmas A1.1 and A1.3).
+Then every polynomial equation could be translated into a system of $(+,\sigma)$-equations with exactly the same solutions (the Appendix does this, in Lemmas A.1 and A.4).
 An algorithm for our equations would then decide polynomial equations too, and DPRM says that's impossible.
 
 (Strictly speaking, that argument is about systems of equations, while our opening question asked about a single one. Squeezing a whole system into one equation is a trick of its own, and we'll get to it later in the series.)
@@ -147,10 +147,10 @@ If we could say "$H=h^2$", then "$z=x\cdot y$" would hold exactly when there are
 
 $$a=(x+y)^2,\qquad b=x^2,\qquad c=y^2,\qquad a=b+c+z+z.$$
 
-(This is Theorem 6.1 of the paper, and we'll come back to it properly once squaring is in hand.)
+(We'll come back to this identity properly once squaring is in hand.)
 
 And we're already halfway there!
-Lemma 3.2 lets us say "$X$ is an odd square".
+Lemma 2 lets us say "$X$ is an odd square".
 What it doesn't tell us is *which* square.
 Knowing that $X$ is some odd square is a long way from knowing that $X=25$.
 
@@ -158,7 +158,7 @@ Knowing that $X$ is some odd square is a long way from knowing that $X=25$.
 ## Which Square?
 If we were allowed to say "for every", this would be easy.
 The squares $x^2$ and $(x+1)^2=x^2+2x+1$ are neighbours, so $X=x^2$ exactly when $X$ and $X+2x+1$ are both squares with no square strictly between them.
-In fact Putnam showed in 1957 that, once "for every" is allowed, addition and the squares are enough to define multiplication [Put57]; combined with Lemma 3.2, that gives a definition of multiplication from $+$ and $\sigma$, and both structures appear in Ivan Korec's list of structures that define $+$ and $\times$ [Kor01, items 3.8 and 3.9 of Section 2].
+In fact Putnam showed in 1957 that, once "for every" is allowed, addition and the squares are enough to define multiplication [Put57]; combined with Lemma 2, that gives a definition of multiplication from $+$ and $\sigma$, and both structures appear in Ivan Korec's list of structures that define $+$ and $\times$ [Kor01, items 3.8 and 3.9 of Section 2].
 
 But "no square strictly between" is a claim about every number in a range, and equations can't make claims like that.
 A solution can exhibit numbers that exist.
@@ -175,12 +175,12 @@ ___
 <br>
 ## Appendix
 This appendix is a side quest for the section **Why Products Matter**.
-It works out the remark after Theorem 2.1 in the article: if $z=x\cdot y$ is existentially definable, then no program decides systems of $(+,\sigma)$-equations.
+It works out a remark in Section 2 of the paper [Jon26]: if $z=x\cdot y$ is existentially definable, then no program decides systems of $(+,\sigma)$-equations.
 These steps are standard in the literature on Hilbert's tenth problem (see [Davis73]); they are written out here so that nothing is left for the reader to fill in.
 
 First, a polynomial equation is broken into tiny equations.
 
-> ***<font color="purple">Lemma A1.1 (naming subterms)</font>***
+> ***<font color="purple">Lemma A.1 (naming subterms)</font>***
 > <font color="black">Let $A=B$ be an equation between expressions built from unknowns and whole-number constants using $+$ and $\times$. Introduce one new unknown for every sub-expression. Then there is a system of equations, each of one of the forms</font>
 > <font color="black">$$x+y=z,\qquad x\cdot y=z,\qquad x=c\ \ (c\in\N),$$</font>
 > <font color="black">such that an assignment of the original unknowns satisfies $A=B$ if and only if it extends to a solution of the system.</font>
@@ -198,17 +198,17 @@ The Lean formalization performs exactly this naming for $(+,\sigma)$-terms (the 
 Next, the one theorem we use without proof.
 It speaks of **computably enumerable** sets: a set $S\subseteq\N$ is computably enumerable if some program, run forever, prints exactly the members of $S$ (in some order, possibly with repetitions).
 
-> ***<font color="purple">Theorem 2.1 (DPRM) [DPR61, Mat70, Davis73]</font>***
+> ***<font color="purple">Theorem A.2 (DPRM) [DPR61, Mat70, Davis73]</font>***
 > <font color="black">Every computably enumerable set $S\subseteq\N$ is Diophantine: there are polynomials $P,Q$ with coefficients in $\N$ such that $a\in S$ if and only if $\exists\bar y\in\N^m\ P(a,\bar y)=Q(a,\bar y)$. In particular, solvability of polynomial equations over $\N$ is undecidable.</font>
 >
 > ***<font color="purple">Proof</font>***
-> <font color="black">Beyond the scope of these notes: Davis, Putnam and Robinson [DPR61] and Matiyasevich [Mat70]; Davis's exposition [Davis73] is self-contained. The "in particular" follows from the first sentence and Lemma A1.2 below, as in the proof of Lemma A1.3.</font>
+> <font color="black">Beyond the scope of these notes: Davis, Putnam and Robinson [DPR61] and Matiyasevich [Mat70]; Davis's exposition [Davis73] is self-contained. The "in particular" follows from the first sentence and Lemma A.3 below, as in the proof of Lemma A.4.</font>
 
 The "in particular" needs a computably enumerable set that no program can decide.
 Here is the classic one.
 The argument goes back to Turing [Tur36]; the version below, phrased with programs that stop or run forever, is the standard modern one.
 
-> ***<font color="purple">Lemma A1.2 (the halting problem) [Tur36]</font>***
+> ***<font color="purple">Lemma A.3 (the halting problem) [Tur36]</font>***
 > <font color="black">Number all programs that take a whole number as input: $\mathrm{prog}_0,\mathrm{prog}_1,\mathrm{prog}_2,\dots$ (for example, in order of the length of their text, then alphabetically). Let</font>
 > <font color="black">$$K=\{\,n\in\N : \mathrm{prog}_n \text{ eventually stops when given the input } n\,\}.$$</font>
 > <font color="black">Then $K$ is computably enumerable, but no program decides membership in $K$.</font>
@@ -222,15 +222,15 @@ The argument goes back to Turing [Tur36]; the version below, phrased with progra
 
 Now the last step, in the form proved in Lean (`undecidable_of_mulDef`, `flat_undecidable`).
 
-> ***<font color="purple">Lemma A1.3 (from multiplication to undecidability)</font>***
+> ***<font color="purple">Lemma A.4 (from multiplication to undecidability)</font>***
 > <font color="black">Suppose the relation $z=x\cdot y$ is existentially definable in $\langle\N;+,\sigma,0,1\rangle$. Then every computably enumerable set is existentially definable in this structure, and there is no algorithm which decides whether a finite system of $(+,\sigma)$-equations has a solution in $\N$.</font>
 >
 > ***<font color="purple">Proof</font>***
-> <font color="black">Let $S$ be computably enumerable. By Theorem 2.1 there are polynomials $P,Q$ with coefficients in $\N$ such that $a\in S$ exactly when $P(a,\bar y)=Q(a,\bar y)$ has a solution $\bar y$.</font><br><br>
-> <font color="blue"><i>Step 1 (atomize).</i></font> <font color="black">By Lemma A1.1, the equation $P(a,\bar y)=Q(a,\bar y)$ becomes a system of equations of the forms $x+y=z$, $x\cdot y=z$ and $x=c$, with new unknowns, solvable exactly when the original equation is. The unknown $a$ stays an unknown of the system.</font><br><br>
+> <font color="black">Let $S$ be computably enumerable. By Theorem A.2 there are polynomials $P,Q$ with coefficients in $\N$ such that $a\in S$ exactly when $P(a,\bar y)=Q(a,\bar y)$ has a solution $\bar y$.</font><br><br>
+> <font color="blue"><i>Step 1 (atomize).</i></font> <font color="black">By Lemma A.1, the equation $P(a,\bar y)=Q(a,\bar y)$ becomes a system of equations of the forms $x+y=z$, $x\cdot y=z$ and $x=c$, with new unknowns, solvable exactly when the original equation is. The unknown $a$ stays an unknown of the system.</font><br><br>
 > <font color="blue"><i>Step 2 (replace each product).</i></font> <font color="black">By assumption there is a system $M(x,y,z,\bar w)$ of $(+,\sigma)$-equations such that $z=x\cdot y$ exactly when witnesses $\bar w$ exist. Replace each equation $x\cdot y=z$ of Step 1 by a copy of $M(x,y,z,\bar w)$ with fresh witness unknowns. The other two forms are already $(+,\sigma)$-equations. The result is a system $\Sigma(a,\dots)$ of $(+,\sigma)$-equations, solvable for a given value of $a$ exactly when $P(a,\bar y)=Q(a,\bar y)$ is solvable, that is, exactly when $a\in S$. So $S$ is existentially definable.</font><br><br>
-> <font color="blue"><i>Step 3 (undecidability).</i></font> <font color="black">Take $S=K$ from Lemma A1.2, and let $\Sigma(a,\dots)$ be its system from Step 2. For a number $n$, let $\Sigma_n$ be $\Sigma$ with the one extra equation $a=n$. Writing down $\Sigma_n$ from $n$ is a simple mechanical task. If a program decided solvability of all finite systems of $(+,\sigma)$-equations, then running it on $\Sigma_n$ would decide whether $n\in K$, which Lemma A1.2 forbids. So there is no such program.</font><br><br>
-> <font color="black">The same three steps, with $(+,\sigma)$ replaced by plain polynomials and Step 2 skipped, prove the "in particular" of Theorem 2.1.</font>
+> <font color="blue"><i>Step 3 (undecidability).</i></font> <font color="black">Take $S=K$ from Lemma A.3, and let $\Sigma(a,\dots)$ be its system from Step 2. For a number $n$, let $\Sigma_n$ be $\Sigma$ with the one extra equation $a=n$. Writing down $\Sigma_n$ from $n$ is a simple mechanical task. If a program decided solvability of all finite systems of $(+,\sigma)$-equations, then running it on $\Sigma_n$ would decide whether $n\in K$, which Lemma A.3 forbids. So there is no such program.</font><br><br>
+> <font color="black">The same three steps, with $(+,\sigma)$ replaced by plain polynomials and Step 2 skipped, prove the "in particular" of Theorem A.2.</font>
 
 <br>
 
@@ -238,7 +238,7 @@ ___
 
 <br>
 ## References
-Lemma and theorem numbers follow the article [Jon26]; results numbered A1.x are extra results of this post.
+For readers following along in the paper [Jon26]: Lemmas 1 and 2 here are its Lemmas 3.1 and 3.2, and Theorem A.2 is its Theorem 2.1.
 
 * **[Davis73]** M. Davis, *Hilbert's tenth problem is unsolvable*, Amer. Math. Monthly **80** (1973), 233–269.
 * **[DPR61]** M. Davis, H. Putnam and J. Robinson, *The decision problem for exponential Diophantine equations*, Ann. of Math. (2) **74** (1961), 425–436.
