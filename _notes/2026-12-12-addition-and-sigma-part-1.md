@@ -6,15 +6,18 @@ date:   2026-12-12 12:55:00 -0500
 categories: logic number_theory
 katex: True
 ---
-## The Question
-Write $\sigma(n)$ for the sum of the positive divisors of $n$; for example, $\sigma(6)=1+2+3+6=12$.
-Equations built from unknowns, whole-number constants, addition and $\sigma$, such as
+Here's an interesting one.
+
+Take the whole numbers, and allow yourself just two tools: addition, and the sum of divisors, which we'll call $\sigma$. So $\sigma(6)=1+2+3+6=12$, and $\sigma(7)=1+7=8$.
+With these you can write equations like
 
 $$\sigma(x)=x+1 \qquad\text{or}\qquad \sigma(\sigma(x)+y)=x+y+7,$$
 
-may or may not have solutions in the whole numbers.
+with $\sigma$ nested as deeply as you like.
+Some of these equations have solutions in the whole numbers, and some don't.
 
-> ***<font color="purple">Brain Teaser</font>***: *<font color="black">Is there an algorithm that takes any equation built from addition and $\sigma$, and decides whether it has a solution in the whole numbers?</font>*
+Could you write a computer program that always tells you which?
+Or could you prove that nobody ever can?
 
 Where does a question like this come from?
 We start with a much simpler one.
@@ -59,7 +62,7 @@ Much work since has explored that zone, expanding Presburger arithmetic by some 
 And $\sigma$ lives right in that zone.
 Multiplication hides inside it, since divisors are defined by products.
 Yet an equation in $+$ and $\sigma$ can never multiply two unknowns together: there is no way to write $x\cdot y$.
-That is why our ***<font color="purple">Brain Teaser</font>*** is a real question: which side of the line does $\sigma$ fall on?
+That is what makes our opening question interesting: which side of the line does $\sigma$ fall on?
 
 <br>
 ## Equations in $+$ and $\sigma$
@@ -99,14 +102,14 @@ That is the idea behind the key definition of the article [Jon26, Section 2].
 
 "Existential" refers to the "there exist $y_1,\dots,y_m$".
 The notation $\langle\N;+,\sigma,0,1\rangle$ lists what we may use: the whole numbers, addition, $\sigma$ and constants.
-In this language our ***<font color="purple">Brain Teaser</font>*** asks whether the **existential theory** of $\langle\N;+,\sigma,0,1\rangle$ is decidable: is there a program that decides, for every system of $(+,\sigma)$-equations, whether it has a solution?
+In this language our opening question, for systems, asks whether the **existential theory** of $\langle\N;+,\sigma,0,1\rangle$ is decidable: is there a program that decides, for every system of $(+,\sigma)$-equations, whether it has a solution?
 
 So equations in $+$ and $\sigma$ can say "is prime", "is even" and "is at most".
 Here is the natural next thing to ask.
 
 > ***<font color="purple">Simple Question 2</font>***: *<font color="black">Can equations in $+$ and $\sigma$ say "$z=x\cdot y$"?</font>*
 
-If they can, the ***<font color="purple">Brain Teaser</font>*** is settled.
+If they can, our opening question is settled.
 Every polynomial equation could then be rewritten as a system of $(+,\sigma)$-equations with the same solutions, and a program deciding those systems would decide polynomial equations too, which DPRM says is impossible.
 This is the remark after Theorem 2.1 in the article, and **Lemmas A1.1 and A1.3** in the Appendix work it out step by step.
 
@@ -120,7 +123,7 @@ So ***<font color="purple">Simple Question 2</font>*** is a genuinely new questi
 <br>
 ## One Equation or Many?
 There is one more wrinkle.
-Our ***<font color="purple">Brain Teaser</font>*** is about a single equation, while ***<font color="purple">Simple Question 2</font>*** produces *systems* of equations.
+Our opening question is about a single equation, while ***<font color="purple">Simple Question 2</font>*** produces *systems* of equations.
 Hilbert also asked about single equations, and for polynomials the difference doesn't matter: $P_1=\dots=P_k=0$ is equivalent to $P_1^2+\dots+P_k^2=0$, because a sum of squares of integers vanishes only when every term does.
 So any system of polynomial equations squeezes into one equation.
 But the trick squares things, and squaring is multiplication, which is exactly what we don't have.
@@ -143,7 +146,7 @@ The last clause, about *finitely many* solutions, takes one extra line, given in
 "Effectively" means a program can carry out the squeezing.
 "Nested at most twice" means a term like $\sigma(\sigma(x)+x)$ may appear, but $\sigma(\sigma(\sigma(x)))$ is never needed.
 
-So the answer to our ***<font color="purple">Brain Teaser</font>*** is **no**: no program can decide every equation in $+$ and $\sigma$.
+So, back to the opening question: nobody can write that program, and we can prove it. No algorithm decides every equation in $+$ and $\sigma$.
 Adding $\sigma$ to addition is already enough to lose decidability.
 
 And our curiosity is rewarded with a bonus.
