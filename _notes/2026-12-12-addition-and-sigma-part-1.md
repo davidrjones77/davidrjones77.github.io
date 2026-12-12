@@ -6,32 +6,30 @@ date:   2026-12-12 12:55:00 -0500
 categories: logic number_theory
 katex: True
 ---
-I've got a question for you. It's a good one, I promise, but it involves a function we need to meet first.
+I'd like to put a question to you, but it involves a function that needs a proper introduction first.
 
-For a whole number $n\geq1$, $\sigma(n)$ is the sum of the positive divisors of $n$.
-Twelve has divisors $1,2,3,4,6$ and $12$, so $\sigma(12)=28$.
-Seven is more modest, with just $1$ and $7$, so $\sigma(7)=8$.
-We'll also set $\sigma(0)=0$, so that $\sigma$ is defined on every whole number.
+For a whole number $n\geq1$, let $\sigma(n)$ be the sum of the positive divisors of $n$.
+The divisors of $12$ are $1,2,3,4,6$ and $12$, so $\sigma(12)=28$; the divisors of $7$ are just $1$ and $7$, so $\sigma(7)=8$.
+It's convenient to set $\sigma(0)=0$ as well, so that $\sigma$ is defined on every whole number.
 
-Here's the question.
-You're allowed to write equations using unknowns, whole-number constants, addition and $\sigma$, and nothing else.
-Things like
+Now the question.
+Suppose we may write equations using unknowns, whole-number constants, addition and $\sigma$, and nothing else, such as
 
 $$\sigma(x)=x+1 \qquad\text{or}\qquad \sigma(\sigma(x)+y)=x+y+7,$$
 
 with $\sigma$ nested as deeply as you like.
-Is there an algorithm that can look at any equation like this and tell you whether it has a solution in the whole numbers?
+Is there an algorithm that takes any such equation and decides whether it has a solution in the whole numbers?
 
-Think about that for a moment.
-If the answer is yes, somebody has to find that algorithm.
-If the answer is no, somebody has to *prove* that no algorithm can ever exist, and how would you even begin to prove a thing like that?
+Either answer would be worth knowing.
+A "yes" would mean an algorithm waiting to be found.
+A "no" would mean a proof that no algorithm can ever exist, which is a strange and wonderful thing to be able to prove.
 
 Let's find out.
 
 <br>
 ## A Closer Look at $\sigma(x)=x+1$
-We can't hope to decide anything about these equations until we know them a bit better.
-So let's poke at the very first one, $\sigma(x)=x+1$, and see what happens.
+Before we can decide anything about these equations, we should get to know them.
+Let's start with the first one, $\sigma(x)=x+1$, and try some values.
 
 <center>$$\begin{array}{c|cccccccccccc}
 x & 1&2&3&4&5&6&7&8&9&10&11&12 \\ \hline
@@ -44,8 +42,7 @@ Those are the primes!
 
 Part of that is easy to explain.
 A prime $p$ has exactly two divisors, $1$ and $p$, so of course $\sigma(p)=1+p$.
-The interesting question is the converse.
-Could some composite number sneak in and satisfy the equation too?
+The interesting question is the converse: is it *only* the primes?
 
 > ***<font color="purple">Lemma 3.1</font>***
 > <font color="black">For $n\in\N$, $\sigma(n)=n+1$ if and only if $n$ is prime.</font>
@@ -54,13 +51,12 @@ Could some composite number sneak in and satisfy the equation too?
 > <font color="blue"><i>$n=0$ and $n=1$:</i></font> <font color="black">$\sigma(0)=0\neq1$ and $\sigma(1)=1\neq2$, and neither $0$ nor $1$ is prime, so both sides of the claim are false.</font><br><br>
 > <font color="blue"><i>$n\geq2$:</i></font> <font color="black">now $1$ and $n$ are two different divisors of $n$, so $\sigma(n)-(n+1)$ is the sum of the divisors of $n$ other than $1$ and $n$. A sum of positive numbers is $0$ exactly when it has no terms. So $\sigma(n)=n+1$ exactly when $n$ has no divisors besides $1$ and $n$, which is what it means for $n$ to be prime.</font>
 
-No sneaking allowed.
-With nothing but addition and $\sigma$, we've written an equation that says "$x$ is prime".
-Not bad for one line.
+So with nothing but addition and $\sigma$, we have an equation that says "$x$ is prime".
+That's a lot to get out of one line!
 
 <br>
 ## What Else Can $\sigma$ See?
-That raises a tempting question: if $\sigma$ can spot primes, what else is it quietly noticing?
+If $\sigma$ can spot primes, what else can it spot?
 
 The cheapest thing to check is whether $\sigma(n)$ comes out odd or even.
 Let's try the odd numbers up to $25$.
@@ -75,7 +71,7 @@ Squares!
 Push the table further and the next odd values turn up at $49$ and $81$.
 That's hard to write off as a coincidence.
 
-But why on earth would the parity of a sum of divisors care whether $n$ is a square?
+But why would the parity of a sum of divisors care whether $n$ is a square?
 The explanation is surprisingly short, and it comes down to two facts: every divisor of an odd number is odd, and divisors come in pairs, $d$ with $n/d$.
 
 > ***<font color="purple">Lemma 3.2</font>***
@@ -89,7 +85,7 @@ The explanation is surprisingly short, and it comes down to two facts: every div
 > <font color="blue"><i>The definition:</i></font> <font color="black">$n$ is odd exactly when $n=2j+1$ for some $j\in\N$, and $\sigma(n)$ is odd exactly when $\sigma(n)=2k+1$ for some $k\in\N$. By the two steps above, both hold exactly when $n$ is an odd square.</font>
 
 To see the pairing in action, the divisors of $45$ pair off as $1\cdot45$, $3\cdot15$ and $5\cdot9$, and sure enough $\sigma(45)=78$ is even.
-The divisors of $49$ are $1\cdot49$ and a lonely $7$ with no partner, and $\sigma(49)=57$ is odd.
+The divisors of $49$ are $1\cdot49$ and $7$ on its own, and $\sigma(49)=57$ is odd.
 
 So $\sigma$ can see odd squares, too.
 
@@ -111,9 +107,9 @@ Let's take stock.
 We can say "is prime", "is an odd square" and "is at most".
 So what *can't* we say?
 
-There's one glaring hole: products.
+Products.
 Multiplying by a constant is fine, since $3x$ is just $x+x+x$, but there's no way to write $x\cdot y$ for two unknowns.
-Hold that thought, because it's about to become the whole story.
+As it turns out, that gap is the whole story.
 
 <br>
 ## Why Products Matter
@@ -125,7 +121,7 @@ It took seventy years, but the answer came back: no algorithm can do it.
 Martin Davis, Hilary Putnam and Julia Robinson proved this in 1961 for the larger class of exponential equations, where unknowns may also appear as exponents [DPR61], and Yuri Matiyasevich finished the job in 1970 by showing that exponentiation can be expressed by polynomial equations [Mat70]; Davis wrote up the complete story in 1973 [Davis73].
 The exact statement, the DPRM theorem, is ***<font color="purple">Theorem 2.1</font>*** in the **Appendix**, and it's the one result in this series we'll borrow without proof.
 
-(If you're wondering how anyone can prove that *no* algorithm exists, you're asking exactly the right question. The classic example goes back to Alan Turing [Tur36], and it's worked out as **Lemma A1.2** in the Appendix.)
+(How can anyone prove that *no* algorithm exists? The classic example goes back to Alan Turing [Tur36], and it's worked out as **Lemma A1.2** in the Appendix.)
 
 Now here's why that detour matters.
 Suppose a system of $(+,\sigma)$-equations could somehow say "$z=x\cdot y$".
@@ -153,7 +149,7 @@ $$a=(x+y)^2,\qquad b=x^2,\qquad c=y^2,\qquad a=b+c+z+z.$$
 
 (This is Theorem 6.1 of the paper, and we'll come back to it properly once squaring is in hand.)
 
-And here's the tantalizing part: we're already halfway there.
+And we're already halfway there!
 Lemma 3.2 lets us say "$X$ is an odd square".
 What it doesn't tell us is *which* square.
 Knowing that $X$ is some odd square is a long way from knowing that $X=25$.
@@ -170,7 +166,7 @@ It can't promise you that some number doesn't.
 
 So here's the puzzle we're left with: using equations alone, can we pin down *which* square $X$ is?
 
-Part II takes a shot at it, and the way in starts somewhere you might not expect: with the squares of primes.
+That's where Part II picks up, and the way in starts, surprisingly, with the squares of primes.
 
 <br>
 
