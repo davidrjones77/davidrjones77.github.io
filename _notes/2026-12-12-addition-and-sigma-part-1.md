@@ -9,7 +9,7 @@ katex: True
 > ***<font color="purple">Question</font>***: *<font color="black">Is the existential theory of $\langle\N;+,\sigma,0,1\rangle$ decidable?</font>*
 
 That may not mean much yet, and that's fine.
-By the end of this series it will mean something quite concrete, the answer will be proved, and every step of the proof will be one the reader could have taken unaided, apart from one famous theorem we'll borrow along the way.
+By the end of this series it will mean something quite concrete, and we'll have proved the answer, working out every step along the way (apart from one famous theorem we'll borrow).
 
 Our story starts with a simple function.
 For a whole number $n\geq1$, let $\sigma(n)$ be the sum of the positive divisors of $n$.
