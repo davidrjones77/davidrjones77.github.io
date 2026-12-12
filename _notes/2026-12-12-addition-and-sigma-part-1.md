@@ -6,6 +6,8 @@ date:   2026-12-12 12:55:00 -0500
 categories: logic number_theory
 katex: True
 ---
+Consider the following question.
+
 > ***<font color="purple">Question</font>***: *<font color="black">Is the existential theory of $\langle\N;+,\sigma,0,1\rangle$ decidable?</font>*
 
 What does this mean?
