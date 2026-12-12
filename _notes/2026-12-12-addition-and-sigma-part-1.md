@@ -6,6 +6,11 @@ date:   2026-12-12 12:55:00 -0500
 categories: logic number_theory
 katex: True
 ---
+> ***<font color="purple">Question</font>***: *<font color="black">Is the existential theory of $\langle\N;+,\sigma,0,1\rangle$ decidable?</font>*
+
+That may not mean much yet, and that's fine.
+By the end of this series it will mean something quite concrete, the answer will be proved, and every step of the proof will be one the reader could have taken unaided, apart from one famous theorem we'll borrow along the way.
+
 Our story starts with a simple function.
 For a whole number $n\geq1$, let $\sigma(n)$ be the sum of the positive divisors of $n$.
 For example, the divisors of $12$ are $1,2,3,4,6$ and $12$, so $\sigma(12)=28$, while $7$ has just the divisors $1$ and $7$, so $\sigma(7)=8$.
@@ -101,6 +106,9 @@ The trick is important enough to deserve a name, and the paper [Jon26, Section 2
 > <font color="black">A relation $R\subseteq\N^k$ is *existentially definable* in $\langle\N;+,\sigma,0,1\rangle$ if there is a system of $(+,\sigma)$-equations in unknowns $x_1,\dots,x_k,y_1,\dots,y_m$ such that a tuple $(x_1,\dots,x_k)$ lies in $R$ exactly when there are values of $y_1,\dots,y_m$ that make every equation of the system true.</font>
 
 A $(+,\sigma)$-equation is just an equation like the ones in our opening question, a system is a finite list of them that must all hold at once, and $\langle\N;+,\sigma,0,1\rangle$ is shorthand for the toolkit we're allowed.
+
+This also decodes the ***<font color="purple">Question</font>*** at the top of the post.
+The existential theory of $\langle\N;+,\sigma,0,1\rangle$ is the collection of true statements of the form "there exist values of the unknowns satisfying this system of $(+,\sigma)$-equations", and deciding it amounts to deciding which systems of $(+,\sigma)$-equations have solutions.
 
 Let's take stock.
 We can say "is prime", "is an odd square" and "is at most".
