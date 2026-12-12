@@ -6,7 +6,7 @@ date:   2026-12-12 12:55:00 -0500
 categories: logic number_theory
 katex: True
 ---
-I'd like to put a question to you, but it involves a function that needs a proper introduction first.
+There's a question we'd like to pose, but it involves a function that needs a proper introduction first.
 
 For a whole number $n\geq1$, let $\sigma(n)$ be the sum of the positive divisors of $n$.
 The divisors of $12$ are $1,2,3,4,6$ and $12$, so $\sigma(12)=28$; the divisors of $7$ are just $1$ and $7$, so $\sigma(7)=8$.
@@ -37,7 +37,7 @@ x & 1&2&3&4&5&6&7&8&9&10&11&12 \\ \hline
 x+1 & 2&\color{red}3&\color{red}4&5&\color{red}6&7&\color{red}8&9&10&11&\color{red}12&13
 \end{array}$$</center>
 
-Look at where the two rows agree: $x=2,3,5,7,11$.
+The two rows agree at $x=2,3,5,7,11$.
 Those are the primes!
 
 Part of that is easy to explain.
@@ -68,7 +68,7 @@ n & \color{red}1&3&5&7&\color{red}9&11&13&15&17&19&21&23&\color{red}{25} \\ \hli
 
 Mostly even, but three odd values pop up, at $n=1$, $9$ and $25$.
 Squares!
-Push the table further and the next odd values turn up at $49$ and $81$.
+Further along, the next odd values turn up at $49$ and $81$.
 That's hard to write off as a coincidence.
 
 But why would the parity of a sum of divisors care whether $n$ is a square?
@@ -91,7 +91,7 @@ So $\sigma$ can see odd squares, too.
 
 <br>
 ## Saying Things with Equations
-Look again at how Lemma 3.2 says "$n$ is an odd square".
+It's worth looking again at how Lemma 3.2 says "$n$ is an odd square".
 It uses two extra unknowns, $j$ and $k$, that aren't part of the statement at all.
 They're witnesses: they're there to vouch that $n$ is odd and that $\sigma(n)$ is odd, and the statement is true exactly when such witnesses can be found.
 The same trick handles order: $u\leq v$ exactly when $u+k=v$ for some $k$ (take $k=v-u$), and $u<v$ exactly when $u+k+1=v$ for some $k$.
@@ -113,7 +113,7 @@ As it turns out, that gap is the whole story.
 
 <br>
 ## Why Products Matter
-Imagine for a moment that we *were* allowed multiplication.
+Suppose for a moment that we *were* allowed multiplication.
 Then our opening question would be one of the most famous problems in mathematics.
 
 In 1900 David Hilbert asked for a method to decide whether a polynomial equation has a solution in integers; it was the tenth problem on his celebrated list [Hil00].
@@ -161,8 +161,8 @@ The squares $x^2$ and $(x+1)^2=x^2+2x+1$ are neighbours, so $X=x^2$ exactly when
 In fact Putnam showed in 1957 that, once "for every" is allowed, addition and the squares are enough to define multiplication [Put57]; combined with Lemma 3.2, that gives a definition of multiplication from $+$ and $\sigma$, and both structures appear in Ivan Korec's list of structures that define $+$ and $\times$ [Kor01, items 3.8 and 3.9 of Section 2].
 
 But "no square strictly between" is a claim about every number in a range, and equations can't make claims like that.
-A solution can show you numbers that exist.
-It can't promise you that some number doesn't.
+A solution can exhibit numbers that exist.
+It can't certify that some number doesn't.
 
 So here's the puzzle we're left with: using equations alone, can we pin down *which* square $X$ is?
 
